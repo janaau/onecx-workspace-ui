@@ -1,6 +1,7 @@
-<p-panelMenu
-  *ngIf="isActive$ | async"
-  [hidden]="isHidden$ | async"
-  multiple="true"
-  [model]="(menuItems$ | async)?.items ?? []"
-></p-panelMenu>
+<ng-container *ngIf="isActive$ | async as isActive">
+  <p-panelMenu
+    *ngIf="isActive && staticMenuVisible"
+    multiple="true"
+    [model]="(menuItems$ | async)?.items ?? []"
+  ></p-panelMenu>
+</ng-container>

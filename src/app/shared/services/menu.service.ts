@@ -97,4 +97,9 @@ export class MenuService {
 
     return menuMode === userSelectedMenuMode
   }
+
+  // public toggleStaticMenuVisible() {
+  //   const current = this.staticMenuVisible$.getValue()
+  //   this.staticMenuVisible$.next({ isVisible: !current.isVisible })
+  // }
 }

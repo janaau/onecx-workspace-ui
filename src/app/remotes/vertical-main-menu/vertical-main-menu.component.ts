@@ -1,6 +1,6 @@
 import { CommonModule, Location } from '@angular/common'
 import { HttpClient } from '@angular/common/http'
-import { Component, inject, Inject, Input, OnDestroy, OnInit } from '@angular/core'
+import { Component, inject, Inject, Input, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core'
 import { RouterModule } from '@angular/router'
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy'
 import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core'
@@ -90,6 +90,8 @@ export class OneCXVerticalMainMenuComponent implements ocxRemoteComponent, ocxRe
   private readonly menuService = inject(MenuService)
   public isActive$ = this.menuService.isActive(MENU_MODE)
   public isHidden$ = this.menuService.isVisible(MENU_MODE).pipe(map((isVisible) => !isVisible))
+  public staticMenuVisible = true;
+  private staticMenuVisibleSub: any;
 
   constructor(
     @Inject(BASE_URL) private readonly baseUrl: ReplaySubject<string>,
@@ -129,6 +131,11 @@ export class OneCXVerticalMainMenuComponent implements ocxRemoteComponent, ocxRe
       )
     }
 
+    this.staticMenuVisibleSub = this.menuService['staticMenuVisible$'].subscribe((state) => {
+      this.staticMenuVisible = state.isVisible;
+      if ((this as any).cdr) (this as any).cdr.markForCheck?.();
+    });
+
     combineLatest([location$, this.getMenuItems()])
       .pipe(
         map(([url, workspaceItems]) => {
@@ -150,6 +157,9 @@ export class OneCXVerticalMainMenuComponent implements ocxRemoteComponent, ocxRe
   }
 
   ngOnDestroy(): void {
+    if (this.staticMenuVisibleSub) {
+      this.staticMenuVisibleSub.unsubscribe();
+    }
     this.eventsTopic$.destroy()
   }
 

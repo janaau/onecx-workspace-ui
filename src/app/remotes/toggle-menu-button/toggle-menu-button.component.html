@@ -1,0 +1,19 @@
+<ng-container *ngIf="isStaticMenuActive">
+    <button
+        id="ocx_vertical_menu_action_toggle"
+        class="layout-menu-button border-none"
+        pRipple
+        (click)="onMenuButtonClick()"
+        [attr.aria-label]="'OCX_HEADER.MENU_TOGGLE' | translate"
+        [pTooltip]="'OCX_HEADER.MENU_TOGGLE' | translate"
+        tooltipPosition="top"
+        tooltipEvent="hover"
+    >
+        <span
+        id="ocx_vertical_menu_action_toggle_icon"
+        class="pi"
+        [ngClass]="'pi-chevron-' + (isStaticMenuVisible ? 'left' : 'right')"
+        aria-hidden="true"
+        ></span>
+    </button>
+</ng-container>

@@ -1,0 +1,72 @@
+// ::ng-deep {
+
+$menuWrapperWidth: 17rem;
+
+// @mixin material-overlay-transform {
+//   transform-origin: top;
+// }
+
+// @mixin reset-list {
+//   margin: 0;
+//   padding: 0;
+//   border: 0;
+//   outline: 0;
+//   text-decoration: none;
+//   list-style-type: none;
+// }
+
+//   .layout-topbar_flex {
+//   position: fixed;
+//   top: 0;
+//   left: 0;
+//   z-index: 998;
+//   width: 100%;
+//   height: 4rem;
+//   transition: width var(--p-transition-duration);
+//   // flex content:
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+//   row-gap: 1rem;
+
+//   ul {
+//     @include reset-list;
+//   }
+:host {
+  width: 11rem;
+  height: 100%;
+}
+   
+.layout-menu-button {
+  color: var(--topbar-menu-button-text-color, #ffffff);
+  background-color: var(--topbar-menu-button-bg-color);
+  position: absolute;
+  top: 50%;
+  right: -1.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: -1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+
+  i {
+    transition: transform var(--p-transition-duration);
+  }
+}
+
+.layout-topbar-mobile-button {
+  display: none;
+  align-items: center;
+  padding: 0 0.8rem;
+  margin: 0 0.5rem 0 auto;
+  border-radius: 50%;
+  height: 3.2rem;
+  cursor: pointer;
+}
+
+// }
+// }
+
